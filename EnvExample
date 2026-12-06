@@ -1,0 +1,3 @@
+BOT_TOKEN=твой_тг_токен
+OPENAI_API_KEY=твой_ключ_proxyapi
+OPENAI_BASE_URL=https://api.proxyapi.ru/openai/v1

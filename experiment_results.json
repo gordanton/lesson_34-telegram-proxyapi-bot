@@ -1,0 +1,72 @@
+{
+  "model": "gpt-5-mini-2025-08-07",
+  "prompt": "Напиши короткий рекламный слоган для онлайн-школы вайбкодинга. Можно добавить одну метафору.",
+  "price_in_per_1m_rub": 65.0,
+  "price_out_per_1m_rub": 516.0,
+  "runs": [
+    {
+      "n": 1,
+      "temperature": 0.0,
+      "max_tokens": 500,
+      "limit_param": "max_completion_tokens",
+      "text": "Вайбкодинг — код, который звучит как твой вайб.",
+      "prompt_tokens": 32,
+      "completion_tokens": 410,
+      "reasoning_tokens": 384,
+      "total_tokens": 442,
+      "cost_rub": 0.21364,
+      "finish_reason": "stop",
+      "effect": "сжатый / более предсказуемый; ~8 слов; reasoning=384",
+      "ok": true,
+      "error": null
+    },
+    {
+      "n": 2,
+      "temperature": 0.3,
+      "max_tokens": 700,
+      "limit_param": "max_completion_tokens",
+      "text": "Вайбкодинг — код как музыка, играй свои идеи.",
+      "prompt_tokens": 32,
+      "completion_tokens": 599,
+      "reasoning_tokens": 576,
+      "total_tokens": 631,
+      "cost_rub": 0.311164,
+      "finish_reason": "stop",
+      "effect": "умеренная креативность; ~8 слов; reasoning=576",
+      "ok": true,
+      "error": null
+    },
+    {
+      "n": 3,
+      "temperature": 0.7,
+      "max_tokens": 1000,
+      "limit_param": "max_completion_tokens",
+      "text": "Вайбкодинг — твой компас в мире кода.",
+      "prompt_tokens": 32,
+      "completion_tokens": 536,
+      "reasoning_tokens": 512,
+      "total_tokens": 568,
+      "cost_rub": 0.278656,
+      "finish_reason": "stop",
+      "effect": "заметная креативность; ~7 слов; reasoning=512",
+      "ok": true,
+      "error": null
+    },
+    {
+      "n": 4,
+      "temperature": 1.2,
+      "max_tokens": 1200,
+      "limit_param": "max_completion_tokens",
+      "text": "Вайбкодинг — программируй настроение: код — твоя музыка.",
+      "prompt_tokens": 32,
+      "completion_tokens": 474,
+      "reasoning_tokens": 448,
+      "total_tokens": 506,
+      "cost_rub": 0.246664,
+      "finish_reason": "stop",
+      "effect": "высокая креативность / более свободный стиль; ~8 слов; reasoning=448",
+      "ok": true,
+      "error": null
+    }
+  ]
+}
