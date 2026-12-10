@@ -33,11 +33,22 @@
 |------------|-----------|--------------|-----|
 | 40 / 80 / 150 / 200 | пустой текст, лимит съели reasoning | 72–232 | 0,02–0,11 |
 
+## ДЗ: приветственный бот
+
+Управляемый промпт → стабильный JSON → онбординг в `/start`.  
+Подробности, сравнение v1/v2 и инструкция для пользователя: [`homework/README.md`](homework/README.md).
+
 ## Запуск бота
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 python bot.py
+```
+
+Диалог с шаблонами из `prompts.json` (с контекстом):
+
+```powershell
+python openai_direct.py
 ```
 
 В `.env`: `BOT_TOKEN`, `OPENAI_API_KEY` (ключ ProxyAPI), опционально `OPENAI_BASE_URL=https://api.proxyapi.ru/openai/v1`.

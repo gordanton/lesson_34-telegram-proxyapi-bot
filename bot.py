@@ -12,6 +12,7 @@ from aiogram.types import Message
 from config import BOT_TOKEN, validate_config
 from context_manager import add_message, build_messages, clear_context
 from openai_client import ask_openai
+from welcome_loader import format_welcome_message
 
 logger = logging.getLogger(__name__)
 
@@ -19,13 +20,8 @@ CLEAR_PHRASE = "очистить контекст"
 
 
 async def cmd_start(message: Message) -> None:
-    """Приветствие и краткая инструкция."""
-    await message.answer(
-        "Привет! Я бот с памятью диалога на OpenAI.\n\n"
-        "Просто напиши сообщение — я отвечу с учётом предыдущих реплик.\n"
-        f"Чтобы сбросить историю, напиши: «{CLEAR_PHRASE}»\n"
-        "или отправь команду /clear"
-    )
+    """Приветствие из homework/welcome_scenario.json (итог ДЗ)."""
+    await message.answer(format_welcome_message())
 
 
 async def cmd_clear(message: Message) -> None:
