@@ -36,6 +36,8 @@ async def ask_openai(messages: list[dict[str, Any]]) -> str:
         response = await client.chat.completions.create(
             model=OPENAI_MODEL,
             messages=messages,
+            # запас под reasoning у gpt-5-mini + видимый ответ
+            max_completion_tokens=2500,
         )
         answer = (response.choices[0].message.content or "").strip()
         if not answer:

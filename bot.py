@@ -17,11 +17,38 @@ from welcome_loader import format_welcome_message
 logger = logging.getLogger(__name__)
 
 CLEAR_PHRASE = "очистить контекст"
+# Лимит Telegram на одно текстовое сообщение — 4096 символов
+TELEGRAM_MAX_LENGTH = 4000
+
+
+def split_message(text: str, limit: int = TELEGRAM_MAX_LENGTH) -> list[str]:
+    """Режет длинный ответ на куски, которые Telegram примет."""
+    text = text or ""
+    if len(text) <= limit:
+        return [text] if text else ["(пустой ответ)"]
+
+    chunks: list[str] = []
+    rest = text
+    while rest:
+        if len(rest) <= limit:
+            chunks.append(rest)
+            break
+        cut = rest.rfind("\n", 0, limit)
+        if cut < limit // 2:
+            cut = limit
+        chunks.append(rest[:cut].rstrip())
+        rest = rest[cut:].lstrip()
+    return chunks
+
+
+async def reply_long(message: Message, text: str) -> None:
+    for part in split_message(text):
+        await message.answer(part)
 
 
 async def cmd_start(message: Message) -> None:
     """Приветствие из homework/welcome_scenario.json (итог ДЗ)."""
-    await message.answer(format_welcome_message())
+    await reply_long(message, format_welcome_message())
 
 
 async def cmd_clear(message: Message) -> None:
@@ -57,7 +84,7 @@ async def handle_message(message: Message) -> None:
     add_message(user_id, "user", text)
     add_message(user_id, "assistant", answer)
 
-    await message.answer(answer)
+    await reply_long(message, answer)
 
 
 async def main() -> None:
